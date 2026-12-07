@@ -392,7 +392,7 @@ def test_static_served(tmp_path):
     async def scenario(client, bot, settings, app):
         r = await client.get("/")
         assert r.status_code == 200 and "Star&nbsp;Clean" in r.text
-        assert (await client.get("/app.js")).status_code == 200
+        assert (await client.get("/app/app.js")).status_code == 200
         assert (await client.get("/health")).json() == {"ok": True}
 
     run(scenario, tmp_path)
