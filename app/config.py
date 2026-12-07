@@ -55,6 +55,17 @@ def _bool(name: str, default: bool = False) -> bool:
     return raw in {"1", "true", "yes", "on", "да"}
 
 
+def _resolve_db_path() -> Path:
+    """DB_PATH, иначе DATA_DIR/starclean.db, иначе data/starclean.db."""
+    explicit = _str("DB_PATH")
+    if explicit:
+        return Path(explicit)
+    data_dir = _str("DATA_DIR")
+    if data_dir:
+        return Path(data_dir) / "starclean.db"
+    return Path("data/starclean.db")
+
+
 @dataclass(frozen=True)
 class Settings:
     bot_token: str = ""
@@ -150,7 +161,7 @@ class Settings:
             crews=_int("CREWS", 2),
             bot_mode=bot_mode,
             webhook_secret=secret,
-            db_path=Path(_str("DB_PATH", "data/starclean.db")),
+            db_path=_resolve_db_path(),
             tz_name=_str("TZ_NAME", "Europe/Moscow"),
             slot_first_hour=_int("SLOT_FIRST_HOUR", 8),
             slot_last_hour=_int("SLOT_LAST_HOUR", 20),

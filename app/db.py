@@ -225,7 +225,13 @@ class Database:
         return self._conn
 
     async def connect(self) -> None:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+        except OSError as exc:
+            raise RuntimeError(
+                f"Не удалось создать папку для базы {self.path.parent!s}: {exc}. "
+                "Укажите DATA_DIR (постоянная папка платформы) или DB_PATH."
+            ) from exc
         # isolation_level=None — транзакции управляются явно (BEGIN IMMEDIATE)
         self._conn = await aiosqlite.connect(self.path, isolation_level=None)
         self._conn.row_factory = aiosqlite.Row
