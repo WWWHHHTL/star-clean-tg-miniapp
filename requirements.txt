@@ -1,0 +1,7 @@
+aiogram==3.32.0
+fastapi==0.163.1
+uvicorn[standard]==0.54.0
+aiosqlite==0.22.1
+pydantic==2.14.3
+python-dotenv==1.2.4
+tzdata==2026.6

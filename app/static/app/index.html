@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="color-scheme" content="light dark">
+  <title>Star Clean</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- Шапка с прогрессом (скрыта на приветствии и «Готово») -->
+    <header class="topbar" id="topbar" hidden>
+      <button class="icon-btn" id="backBtn" type="button" aria-label="Назад">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="progress" aria-live="polite">
+        <div class="progress-meta">
+          <span class="progress-title" id="stepTitle">Услуги</span>
+          <span class="progress-count" id="stepCount">Шаг 1 из 4</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="progressBar">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="screens">
+
+      <!-- 0. Приветствие -->
+      <section class="screen screen-welcome is-active" data-screen="welcome" aria-labelledby="welcomeTitle">
+        <div class="welcome-art" aria-hidden="true">
+          <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
+          <svg class="logo-mark" viewBox="0 0 96 96">
+            <rect width="96" height="96" rx="28" class="logo-bg"/>
+            <path class="logo-star" d="M48 18c2.4 15.2 6.8 19.6 22 22-15.2 2.4-19.6 6.8-22 22-2.4-15.2-6.8-19.6-22-22 15.2-2.4 19.6-6.8 22-22z"/>
+            <path class="logo-spark" d="M70 58c1 6 2.8 7.8 8.8 8.8-6 1-7.8 2.8-8.8 8.8-1-6-2.8-7.8-8.8-8.8 6-1 7.8-2.8 8.8-8.8z"/>
+          </svg>
+        </div>
+        <h1 class="brand" id="welcomeTitle">Star&nbsp;Clean</h1>
+        <p class="tagline">чистота, которая видна</p>
+        <ul class="perks">
+          <li><span class="perk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Цена сразу — по площади и виду уборки</li>
+          <li><span class="perk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>Удобные дата и время на 2 недели вперёд</li>
+          <li><span class="perk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c.9 5.4 3.6 8.1 9 9-5.4.9-8.1 3.6-9 9-.9-5.4-3.6-8.1-9-9 5.4-.9 8.1-3.6 9-9z"/></svg></span>Точную стоимость подтвердит менеджер</li>
+        </ul>
+        <p class="city-note" id="cityNote"></p>
+        <div class="welcome-actions">
+          <button class="btn btn-primary btn-lg" id="startBtn" type="button">Оформить заказ</button>
+          <button class="btn btn-ghost btn-lg" id="welcomePromosBtn" type="button" data-tab="promos" hidden>Акции и скидки</button>
+        </div>
+      </section>
+
+      <!-- 1. Услуги -->
+      <section class="screen" data-screen="services" aria-labelledby="servicesTitle" hidden>
+        <div class="tabs" role="tablist" aria-label="Разделы">
+          <button class="tab is-on" type="button" role="tab" aria-selected="true" data-tab="services">Заказать</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="promos">Акции <span class="tab-badge" data-promo-count hidden></span></button>
+        </div>
+        <div class="banners" id="servicesBanners"></div>
+        <h2 class="screen-title" id="servicesTitle">Что убираем?</h2>
+        <div class="seg" id="objectSeg" role="radiogroup" aria-label="Что убираем"></div>
+        <p class="field-hint seg-hint" id="objectHint"></p>
+
+        <div id="servicesList">
+          <!-- скелетоны до загрузки прайса -->
+          <div class="services">
+            <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+          </div>
+        </div>
+
+        <p class="fine-print" id="servicesNote"></p>
+      </section>
+
+      <!-- Акции -->
+      <section class="screen" data-screen="promos" aria-labelledby="promosTitle" hidden>
+        <div class="tabs" role="tablist" aria-label="Разделы">
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="services">Заказать</button>
+          <button class="tab is-on" type="button" role="tab" aria-selected="true" data-tab="promos">Акции <span class="tab-badge" data-promo-count hidden></span></button>
+        </div>
+        <h2 class="screen-title" id="promosTitle">Акции</h2>
+        <div class="banners" id="promosBanners"></div>
+        <div id="promosBody"><p class="muted">Загрузка…</p></div>
+      </section>
+
+      <!-- 2. Дата и время -->
+      <section class="screen" data-screen="datetime" aria-labelledby="dtTitle" hidden>
+        <h2 class="screen-title" id="dtTitle">Когда приехать?</h2>
+        <p class="screen-sub" id="durationNote">Выберите день и время начала уборки.</p>
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title" id="monthLabel">Дата</h3>
+          </div>
+          <div class="weekdays" aria-hidden="true">
+            <span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span>
+          </div>
+          <div class="calendar" id="calendar" role="listbox" aria-label="Дата уборки"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Время начала</h3>
+            <span class="card-hint">по Москве</span>
+          </div>
+          <div class="slots" id="slots" role="listbox" aria-label="Время начала уборки">
+            <p class="muted">Сначала выберите дату</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Контакты -->
+      <section class="screen" data-screen="contacts" aria-labelledby="contactsTitle" hidden>
+        <h2 class="screen-title" id="contactsTitle">Куда и как связаться?</h2>
+        <p class="screen-sub">Данные нужны только для этого заказа.</p>
+        <form class="form" id="contactsForm" novalidate autocomplete="on">
+          <div class="field" data-field="name">
+            <label for="name">Имя <span class="req" aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="Как к вам обращаться" required>
+            <p class="field-error" id="nameError" role="alert"></p>
+          </div>
+          <div class="field" data-field="phone">
+            <label for="phone">Телефон <span class="req" aria-hidden="true">*</span></label>
+            <div class="phone-row">
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+              <button class="btn btn-soft btn-sm" id="tgPhoneBtn" type="button" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l8-6"/></svg>
+                Из Telegram
+              </button>
+            </div>
+            <p class="field-error" id="phoneError" role="alert"></p>
+          </div>
+          <div class="field" data-field="address">
+            <label for="address">Адрес <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="address" name="address" rows="2" autocomplete="street-address" maxlength="300" placeholder="Улица, дом, квартира" required></textarea>
+            <p class="field-hint" id="addressHint"></p>
+            <p class="field-error" id="addressError" role="alert"></p>
+          </div>
+          <div class="field" data-field="comment">
+            <label for="comment">Комментарий</label>
+            <textarea id="comment" name="comment" rows="3" maxlength="1000" placeholder="Подъезд, код домофона, этаж, животные"></textarea>
+          </div>
+          <div class="field" data-field="consent">
+            <label class="check">
+              <input type="checkbox" id="consent" name="consent">
+              <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <span class="check-text">Согласен(на) на обработку персональных данных по
+                <button type="button" class="link" id="privacyLink">политике конфиденциальности</button></span>
+            </label>
+            <p class="field-error" id="consentError" role="alert"></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- 4. Подтверждение -->
+      <section class="screen" data-screen="confirm" aria-labelledby="confirmTitle" hidden>
+        <h2 class="screen-title" id="confirmTitle">Проверьте заказ</h2>
+        <div class="card summary" id="summary"></div>
+        <div class="card">
+          <div class="field" data-field="promo_code">
+            <label for="promoCode">Промокод</label>
+            <div class="phone-row">
+              <input id="promoCode" name="promo_code" type="text" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Если есть">
+              <button class="btn btn-soft btn-sm" id="promoApply" type="button">Применить</button>
+            </div>
+            <p class="field-error" id="promo_codeError" role="alert"></p>
+            <p class="field-hint" id="promoHint"></p>
+          </div>
+        </div>
+        <div class="note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+          <p id="confirmNote">Цены указаны «от». Точную стоимость подтвердит менеджер после уточнения деталей.</p>
+        </div>
+      </section>
+
+      <!-- 5. Готово -->
+      <section class="screen screen-done" data-screen="done" aria-labelledby="doneTitle" hidden>
+        <div class="done-badge" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28"/><path d="M20 33l8 8 16-17"/></svg>
+        </div>
+        <h2 class="screen-title center" id="doneTitle">Заказ принят!</h2>
+        <p class="order-no" id="orderNo"></p>
+        <p class="screen-sub center" id="doneText">Менеджер свяжется с вами, чтобы подтвердить время и стоимость. Подтверждение мы также отправили в чат с ботом.</p>
+        <div class="done-actions">
+          <button class="btn btn-primary btn-lg" id="contactBtn" type="button" hidden>Связаться с нами</button>
+          <button class="btn btn-ghost btn-lg" id="newOrderBtn" type="button">Новый заказ</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Липкая нижняя панель -->
+    <footer class="bottombar" id="bottombar" hidden>
+      <div class="bar-summary" id="barSummary" aria-live="polite"></div>
+      <button class="btn btn-primary btn-lg" id="nextBtn" type="button">Далее</button>
+    </footer>
+  </div>
+
+  <!-- Политика конфиденциальности -->
+  <dialog class="sheet" id="privacyDialog" aria-labelledby="privacyTitle">
+    <div class="sheet-head">
+      <h3 id="privacyTitle">Политика конфиденциальности</h3>
+      <button class="icon-btn" type="button" id="privacyClose" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="privacyBody"><p class="muted">Загрузка…</p></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="assertive" hidden></div>
+
+  <script src="app.js?v=4"></script>
+</body>
+</html>

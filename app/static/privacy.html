@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Политика конфиденциальности — Star Clean</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <style>
+    :root { --bg:#FFFFFF; --text:#12211F; --muted:#4A615D; --accent:#0A6B5C; color-scheme: light dark; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0E1817; --text:#E9F4F2; --muted:#A3B9B5; --accent:#5FE3CC; } }
+    body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 680px; margin: 0 auto; padding: 24px 16px 48px; overflow-wrap: anywhere; }
+    h1 { font-size: 24px; margin: 0 0 12px; } h2 { font-size: 17px; margin: 22px 0 6px; }
+    a { color: var(--accent); } .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Политика конфиденциальности Star Clean</h1>
+  <p class="muted">Действует с 15 ноября 2026 года.</p>
+
+  <h2>1. Какие данные мы получаем</h2>
+  <p>При оформлении заказа в мини-приложении Star Clean вы передаёте: имя, номер телефона, адрес уборки, комментарий к заказу,
+    выбранные услуги, дату и время. Из Telegram автоматически передаются ваш идентификатор (ID) и имя пользователя (username),
+    если он указан.</p>
+
+  <h2>2. Зачем</h2>
+  <p>Данные используются только для того, чтобы принять и выполнить ваш заказ: связаться с вами, подтвердить стоимость и время,
+    приехать по адресу и сообщить о статусе заказа в Telegram. Мы не используем их для рассылок и рекламы.</p>
+
+  <h2>3. Где хранятся и кому передаются</h2>
+  <p>Данные хранятся в базе данных на собственном сервере Star Clean. Мы не передаём и не продаём их третьим лицам.
+    Доступ к заказам есть только у менеджеров Star Clean. Уведомления о заказе доставляются через Telegram.</p>
+
+  <h2>4. Сколько хранятся</h2>
+  <p>Данные заказа хранятся, пока они нужны для его выполнения и учёта, но не дольше 3 лет. Затем они удаляются.</p>
+
+  <h2>5. Ваши права</h2>
+  <p>Вы можете узнать, какие данные о вас хранятся, исправить их или потребовать удалить их и отозвать согласие.
+    Сообщите об этом менеджеру, когда он свяжется с вами по заказу<span data-manager-wrap hidden>, или напишите <a href="#" data-manager></a></span>.
+    Мы выполним запрос в течение 10 рабочих дней.</p>
+
+  <h2>6. Согласие</h2>
+  <p>Отмечая галочку «Согласен(на) на обработку персональных данных» и отправляя заказ, вы даёте согласие на обработку
+    указанных данных для целей, описанных в этой политике (Федеральный закон № 152-ФЗ «О персональных данных»).</p>
+</main>
+<script>
+  // Подставляем актуальный контакт менеджера из настроек сервера
+  fetch('/api/config').then(function (r) { return r.ok ? r.json() : null; }).then(function (cfg) {
+    if (!cfg || !cfg.manager) return;
+    document.querySelectorAll('[data-manager-wrap]').forEach(function (w) { w.hidden = false; });
+    document.querySelectorAll('[data-manager]').forEach(function (a) {
+      a.textContent = '@' + cfg.manager; a.href = 'https://t.me/' + cfg.manager;
+    });
+  }).catch(function () {});
+</script>
+</body>
+</html>

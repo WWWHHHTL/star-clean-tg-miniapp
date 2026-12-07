@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Clean — уборка квартир и офисов в Санкт-Петербурге</title>
+<meta name="description" content="Star Clean — уборка квартир, офисов и коттеджей в Санкт-Петербурге. Поддерживающая и генеральная уборка, уборка после ремонта, мытьё окон, химчистка дивана. Цена сразу, заявка за минуту.">
+<meta name="theme-color" content="#2ED3B7">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF;--surface:#F2F8F7;--surface-2:#E6F1EF;--line:#D8E8E5;
+  --ink:#12211F;--muted:#4A615D;--mint:#2ED3B7;--mint-ink:#0A6B5C;
+  --mint-soft:#DFF6F1;--on-mint:#08231F;--danger:#B42318;--danger-soft:#FDECEA;
+  --radius:20px;--radius-sm:12px;--shadow:0 18px 50px -24px rgba(10,60,52,.28);
+  --font:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --container:1160px;--ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+section[id],main[id]{scroll-margin-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+img,svg{display:block}
+:focus-visible{outline:3px solid rgba(46,211,183,.55);outline-offset:2px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:14px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s var(--ease),background .15s,box-shadow .15s,border-color .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-mint{background:var(--mint);color:var(--on-mint);box-shadow:0 8px 22px -10px rgba(46,211,183,.9)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--mint);background:var(--surface)}
+.btn-lg{padding:15px 26px;font-size:16px;border-radius:16px}
+.btn-sm{padding:8px 14px;font-size:14px;border-radius:11px;font-weight:600}
+.muted{color:var(--muted)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mint-ink);background:var(--mint-soft);border-radius:999px;padding:7px 14px}
+
+/* ---------- header ---------- */
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.header.is-stuck{border-color:var(--line);box-shadow:0 8px 30px -24px rgba(10,60,52,.5)}
+.header-in{display:flex;align-items:center;gap:28px;height:74px}
+.logo{display:inline-flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo svg{width:38px;height:38px;border-radius:12px}
+.logo small{display:block;font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--muted);margin-top:1px}
+.nav{display:flex;align-items:center;gap:26px;margin-left:12px}
+.nav a{font-size:14px;font-weight:600;color:var(--muted);transition:color .15s}
+.nav a:hover{color:var(--ink)}
+.header-cta{margin-left:auto;display:flex;align-items:center;gap:10px}
+.link-tg{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px;color:var(--mint-ink)}
+.link-tg svg{width:18px;height:18px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:64px 0 76px;background:
+  radial-gradient(900px 420px at 82% -8%,rgba(46,211,183,.20),transparent 62%),
+  radial-gradient(680px 380px at -6% 108%,rgba(46,211,183,.12),transparent 60%),#fff}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(36px,4.6vw,60px);line-height:1.03;letter-spacing:-.035em;margin:18px 0 0;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--mint-ink);position:relative;white-space:nowrap;isolation:isolate}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.16em;background:var(--mint);opacity:.45;border-radius:99px;z-index:-1}
+.hero-lead{margin-top:20px;font-size:18px;color:var(--muted);max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-perks{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.hero-perks li{display:flex;align-items:center;gap:8px}
+.hero-perks svg{width:17px;height:17px;flex:0 0 auto;color:var(--mint-ink)}
+
+.hero-art{position:relative;min-height:420px;border-radius:34px;background:
+  radial-gradient(120% 90% at 20% 10%,#F4FFFC 0%,#DFF6F1 46%,#BDEBE2 100%);
+  border:1px solid rgba(46,211,183,.35);box-shadow:var(--shadow);overflow:hidden;display:grid;place-items:center}
+.hero-art::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(10,107,92,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(10,107,92,.06) 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 78%)}
+.art-star{width:190px;height:190px;filter:drop-shadow(0 26px 40px rgba(10,107,92,.22));animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+.chip{position:absolute;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 14px 30px -18px rgba(10,60,52,.45);animation:float 8s ease-in-out infinite}
+.chip small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--mint);flex:0 0 auto}
+.chip-1{top:34px;left:30px}
+.chip-2{right:26px;top:96px;animation-delay:-2.2s}
+.chip-3{left:38px;bottom:40px;animation-delay:-4.1s}
+.chip-4{right:34px;bottom:52px;animation-delay:-1.1s}
+.bubble{position:absolute;border-radius:50%;background:rgba(46,211,183,.28);filter:blur(1px)}
+.bubble.a{width:16px;height:16px;left:22%;bottom:22%}
+.bubble.b{width:10px;height:10px;right:18%;top:22%}
+.bubble.c{width:22px;height:22px;right:30%;bottom:14%;background:rgba(46,211,183,.18)}
+
+/* ---------- trust strip ---------- */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+.strip-in{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:22px 0}
+.strip-item{display:flex;align-items:flex-start;gap:11px;font-size:14px;font-weight:600}
+.strip-item svg{width:22px;height:22px;color:var(--mint-ink);flex:0 0 auto;margin-top:2px}
+.strip-item span small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:1px}
+
+/* ---------- sections ---------- */
+.section{padding:86px 0}
+.section-head{max-width:720px;margin-bottom:40px}
+.section-head h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.03em;font-weight:800;margin-top:14px}
+.section-head p{margin-top:14px;color:var(--muted);font-size:17px}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+
+/* ---------- services ---------- */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.service{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .18s var(--ease),box-shadow .18s,border-color .18s}
+.service:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:rgba(46,211,183,.6)}
+.service-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.service-ico{width:46px;height:46px;border-radius:14px;background:var(--mint-soft);display:grid;place-items:center;color:var(--mint-ink)}
+.service-ico svg{width:24px;height:24px}
+.service-tag{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--surface);border-radius:999px;padding:5px 10px;border:1px solid var(--line)}
+.service h3{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.service p{font-size:14px;color:var(--muted);flex:1}
+.service-price{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.service-price small{display:block;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0}
+.service-note{font-size:12.5px;color:var(--muted)}
+
+/* ---------- calculator ---------- */
+.calc{background:linear-gradient(180deg,#fff 0%,var(--surface) 100%);border-top:1px solid var(--line)}
+.calc-grid{display:grid;grid-template-columns:1.42fr .78fr;gap:26px;align-items:start}
+.stack{display:grid;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.step-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.step-num{width:30px;height:30px;flex:0 0 auto;border-radius:50%;background:var(--mint);color:var(--on-mint);display:grid;place-items:center;font-weight:800;font-size:14px}
+.step-head h3{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.step-head p{font-size:13px;color:var(--muted);margin-top:1px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px}
+.seg label{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 8px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;color:var(--muted);transition:background .15s,color .15s,box-shadow .15s}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:#fff;color:var(--ink);box-shadow:0 4px 14px -8px rgba(10,60,52,.45)}
+.seg label:has(input:focus-visible){outline:3px solid rgba(46,211,183,.55);outline-offset:1px}
+
+.options{display:grid;gap:10px}
+.option{position:relative;display:flex;align-items:center;gap:14px;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+.option input{position:absolute;opacity:0;pointer-events:none}
+.option:hover{border-color:rgba(46,211,183,.7)}
+.option:has(input:checked){border-color:var(--mint);background:linear-gradient(0deg,rgba(223,246,241,.6),rgba(223,246,241,.6))}
+.option:has(input:focus-visible){outline:3px solid rgba(46,211,183,.55);outline-offset:2px}
+.radio{width:20px;height:20px;border-radius:50%;border:2px solid #B9CFCB;flex:0 0 auto;display:grid;place-items:center;transition:border-color .15s}
+.option:has(input:checked) .radio{border-color:var(--mint-ink)}
+.option:has(input:checked) .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--mint-ink)}
+.option-main{flex:1;min-width:0}
+.option-main b{display:block;font-size:15px;font-weight:800}
+.option-main small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.option-price{font-size:14px;font-weight:800;white-space:nowrap}
+
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.field{display:grid;gap:6px}
+.field > label,.field-label{font-size:13px;font-weight:700}
+.field-hint{font-size:12.5px;color:var(--muted)}
+.input,textarea.input,select.input{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;transition:border-color .15s,box-shadow .15s}
+.input:focus,textarea.input:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 4px rgba(46,211,183,.18)}
+textarea.input{resize:vertical;min-height:84px}
+.input.is-bad{border-color:var(--danger);background:var(--danger-soft)}
+.err{font-size:12.5px;color:var(--danger);font-weight:600;min-height:0}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.qty button{width:38px;height:40px;border:0;background:transparent;font-size:20px;font-weight:700;color:var(--mint-ink);cursor:pointer;line-height:1}
+.qty button:hover{background:var(--surface)}
+.qty input{width:64px;height:40px;border:0;text-align:center;font-weight:800;font-size:15px;-moz-appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.qty input:focus{outline:none;background:var(--surface)}
+
+.dates{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.date{position:relative;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 6px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.date input{position:absolute;opacity:0;pointer-events:none}
+.date b{display:block;font-size:16px;font-weight:800;line-height:1.15}
+.date small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.date:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff}
+.date:has(input:checked) small{color:#BFD6D1}
+.date:hover{border-color:var(--mint)}
+.date:has(input:focus-visible){outline:3px solid rgba(46,211,183,.55);outline-offset:2px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:4px}
+.slot{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:10px 6px;font-weight:700;font-size:14px;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.slot:hover:not(:disabled){border-color:var(--mint)}
+.slot[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:var(--on-mint)}
+.slot:disabled{cursor:not-allowed;color:#A9BDB9;background:var(--surface);text-decoration:line-through;border-style:dashed}
+.micro{font-size:12.5px;color:var(--muted)}
+.banner{display:flex;gap:10px;align-items:flex-start;background:var(--mint-soft);border:1px solid rgba(46,211,183,.5);border-radius:12px;padding:11px 13px;font-size:13px;font-weight:600;color:var(--mint-ink)}
+.banner svg{width:18px;height:18px;flex:0 0 auto;margin-top:1px}
+.banner.warn{background:#FFF7E6;border-color:#F4DCA8;color:#7A5312}
+
+/* summary */
+.summary{position:sticky;top:92px;background:var(--ink);color:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.summary h3{font-size:16px;font-weight:800;letter-spacing:.01em;color:#CFE9E4;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
+.sum-lines{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:9px;font-size:13.5px}
+.sum-lines li{display:flex;justify-content:space-between;gap:12px;color:#D6E7E3}
+.sum-lines li b{font-weight:700;color:#fff;white-space:nowrap}
+.sum-lines li.gift{color:#8FF0DE}
+.sum-lines li.discount{color:#8FF0DE}
+.sum-div{height:1px;background:rgba(255,255,255,.14);margin:14px 0}
+.sum-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.sum-total span{font-size:13px;color:#BFD6D1}
+.sum-total b{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.sum-meta{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:#BFD6D1;margin-top:8px}
+.summary .btn-mint{width:100%;margin-top:16px}
+.summary .btn-ghost{color:#fff;border-color:rgba(255,255,255,.28)}
+.summary .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:var(--mint)}
+.summary .err{color:#FFB4AA}
+.summary .err.hint{color:#BFD6D1;font-weight:600}
+.summary .field-label{color:#BFD6D1}
+.summary .input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.summary .input::placeholder{color:#8FA8A3}
+.summary .input:focus{border-color:var(--mint);box-shadow:0 0 0 4px rgba(46,211,183,.18)}
+.summary .promo-row{display:flex;gap:8px;margin-top:6px}
+.summary .promo-row .input{flex:1;min-width:0}
+.sum-note{font-size:11.5px;color:#9DB5B0;margin-top:12px;line-height:1.45}
+.summary .qty{border-color:rgba(255,255,255,.2)}
+.summary .qty button{color:var(--mint)}
+.summary .qty button:hover{background:rgba(255,255,255,.08)}
+.summary .qty input{background:transparent;color:#fff}
+.sum-empty{font-size:13px;color:#BFD6D1;margin-top:12px}
+
+/* done */
+.done{text-align:center;padding:34px 20px}
+.done-ico{width:74px;height:74px;margin:0 auto 16px;border-radius:50%;background:var(--mint-soft);display:grid;place-items:center;color:var(--mint-ink)}
+.done-ico svg{width:38px;height:38px}
+.done h3{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.done-no{font-size:14px;font-weight:700;color:var(--mint-ink);margin-top:6px}
+.done p{color:var(--muted);font-size:15px;margin-top:10px}
+.done .btn{margin-top:18px}
+
+/* ---------- steps ---------- */
+.how{background:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:linear-gradient(180deg,#fff,var(--surface))}
+.step-k{width:34px;height:34px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:14px}
+.step h3{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.step p{font-size:13.5px;color:var(--muted);margin-top:7px}
+.step::after{content:"";position:absolute;top:38px;right:-9px;width:18px;height:2px;background:var(--line)}
+.step:last-child::after{display:none}
+
+/* ---------- faq ---------- */
+.faq{max-width:840px;margin:0 auto;display:grid;gap:10px}
+.faq details{border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 18px;transition:border-color .15s,box-shadow .15s}
+.faq details[open]{border-color:rgba(46,211,183,.6);box-shadow:0 10px 30px -26px rgba(10,60,52,.5)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:17px 0;font-weight:700;font-size:15.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;font-size:22px;font-weight:500;color:var(--mint-ink);line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .faq-body{padding:0 0 17px;color:var(--muted);font-size:14.5px;max-width:70ch}
+
+/* ---------- contacts ---------- */
+.contacts{background:var(--surface);border-top:1px solid var(--line)}
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:stretch}
+.contact-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.contact-list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:16px}
+.contact-list li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px}
+.contact-list svg{width:22px;height:22px;flex:0 0 auto;color:var(--mint-ink);margin-top:2px}
+.contact-list b{display:block;font-size:14px}
+.contact-list span{color:var(--muted);font-size:13.5px}
+.map-card{position:relative;border-radius:var(--radius);border:1px solid var(--line);background:
+  radial-gradient(600px 300px at 70% 20%,rgba(46,211,183,.25),transparent 65%),
+  repeating-linear-gradient(0deg,transparent 0 34px,rgba(10,107,92,.07) 34px 35px),
+  repeating-linear-gradient(90deg,transparent 0 34px,rgba(10,107,92,.07) 34px 35px),#F7FCFB;
+  min-height:320px;overflow:hidden;display:flex;align-items:flex-end;padding:22px}
+.map-pin{position:absolute;top:44%;left:52%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50% 50% 50% 8px;background:var(--mint);display:grid;place-items:center;rotate:-45deg;box-shadow:0 14px 30px -12px rgba(10,107,92,.7)}
+.map-pin svg{width:26px;height:26px;rotate:45deg;color:var(--on-mint)}
+.map-label{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;font-weight:600;box-shadow:0 10px 26px -20px rgba(10,60,52,.6)}
+.map-label small{display:block;font-weight:500;color:var(--muted);margin-top:2px}
+
+/* ---------- footer ---------- */
+.footer{border-top:1px solid var(--line);padding:30px 0;background:#fff}
+.footer-in{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.footer a:hover{color:var(--ink)}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90;max-width:calc(100vw - 32px)}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* skeleton */
+.skel{height:150px;border-radius:var(--radius);background:linear-gradient(100deg,var(--surface) 30%,#fff 50%,var(--surface) 70%);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+
+/* ---------- responsive ---------- */
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .hero-art{min-height:340px;order:2}
+  .services{grid-template-columns:repeat(2,1fr)}
+  .calc-grid{grid-template-columns:1fr}
+  .summary{position:static}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .step::after{display:none}
+  .contact-grid{grid-template-columns:1fr}
+  .nav{display:none}
+  .strip-in{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:620px){
+  .container{padding:0 16px}
+  .hero{padding:36px 0 52px}
+  .hero-actions .btn{width:100%}
+  .hero-perks{gap:8px 14px;font-size:13px}
+  .hero-art{min-height:300px}
+  .art-star{width:130px;height:130px}
+  .chip{font-size:12px;padding:8px 11px}
+  .chip-2{top:60px;right:12px}
+  .chip-1{top:14px;left:12px}
+  .chip-3{bottom:14px;left:12px}
+  .chip-4{display:none}
+  .section{padding:56px 0}
+  .services{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .seg label{font-size:12.5px;padding:9px 4px}
+  .dates{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+  .header-in{height:64px;gap:12px}
+  .header-cta .link-tg span{display:none}
+  .summary{padding:18px}
+  .sum-total b{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<style>
+.extra{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;transition:border-color .15s}
+.extra:has(input:checked){border-color:var(--mint);background:linear-gradient(0deg,rgba(223,246,241,.45),rgba(223,246,241,.45))}
+.switch-row{display:flex;align-items:center;gap:12px;cursor:pointer}
+.switch-row input{position:absolute;opacity:0;pointer-events:none}
+.switch{width:42px;height:24px;border-radius:999px;background:#C9DAD7;position:relative;flex:0 0 auto;transition:background .18s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:transform .18s}
+.switch-row input:checked + .switch{background:var(--mint)}
+.switch-row input:checked + .switch::after{transform:translateX(18px)}
+.switch-row input:focus-visible + .switch{outline:3px solid rgba(46,211,183,.55);outline-offset:2px}
+.switch-row .switch-label{flex:1;font-weight:700;font-size:15px}
+.switch-row .switch-label small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);margin-top:1px}
+.extra-body{display:grid;gap:12px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.seg-2{grid-template-columns:repeat(2,1fr)}
+.row-between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.check{display:flex;align-items:flex-start;gap:11px;cursor:pointer;font-size:13.5px;color:var(--muted)}
+.check input{position:absolute;opacity:0;pointer-events:none}
+.check .box{width:20px;height:20px;border:1.5px solid #B9CFCB;border-radius:6px;flex:0 0 auto;margin-top:1px;display:grid;place-items:center;background:#fff;transition:background .15s,border-color .15s}
+.check .box svg{width:14px;height:14px;color:var(--on-mint);opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s}
+.check input:checked + .box{background:var(--mint);border-color:var(--mint)}
+.check input:checked + .box svg{opacity:1;transform:scale(1)}
+.check input:focus-visible + .box{outline:3px solid rgba(46,211,183,.55);outline-offset:2px}
+.check a,.linkish{color:var(--mint-ink);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+</style>
+
+<header class="header" id="header">
+  <div class="container header-in">
+    <a class="logo" href="#top" aria-label="Star Clean — на главную">
+      <svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="28" fill="#DFF6F1"/><path fill="#2ED3B7" d="M48 18c2.4 15.2 6.8 19.6 22 22-15.2 2.4-19.6 6.8-22 22-2.4-15.2-6.8-19.6-22-22 15.2-2.4 19.6-6.8 22-22z"/><path fill="#12211F" d="M70 58c1 6 2.8 7.8 8.8 8.8-6 1-7.8 2.8-8.8 8.8-1-6-2.8-7.8-8.8-8.8 6-1 7.8-2.8 8.8-8.8z"/></svg>
+      <span>Star&nbsp;Clean<small>чистота, которая видна</small></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#services">Услуги и цены</a>
+      <a href="#how">Как работаем</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header-cta">
+      <a class="link-tg" id="tgTop" href="/app/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z" stroke-linejoin="round"/><path d="M9 13l8-6"/></svg>
+        <span>Telegram</span>
+      </a>
+      <a class="btn btn-mint btn-sm" href="#calc">Рассчитать</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-5.2 7-11a7 7 0 10-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span id="cityBadge">Уборка в Санкт-Петербурге</span>
+        </span>
+        <h1>Чистота,<br><em>которая видна</em></h1>
+        <p class="hero-lead">Поддерживающая и генеральная уборка, после ремонта, окна и химчистка мебели. Стоимость считаем сразу — по площади и виду уборки.</p>
+        <div class="hero-actions">
+          <a class="btn btn-mint btn-lg" href="#calc">Рассчитать стоимость</a>
+          <a class="btn btn-ghost btn-lg" id="tgHero" href="/app/" target="_blank" rel="noopener">Открыть в Telegram</a>
+        </div>
+        <ul class="hero-perks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Цена сразу — по площади</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Запись на 2 недели вперёд</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3.5 19a5.5 5.5 0 0111 0M14 19a4.5 4.5 0 017.5-3.3"/></svg>Бригада из двух человек</li>
+        </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="bubble a"></span><span class="bubble b"></span><span class="bubble c"></span>
+        <svg class="art-star" viewBox="0 0 96 96"><path fill="#2ED3B7" d="M48 18c2.4 15.2 6.8 19.6 22 22-15.2 2.4-19.6 6.8-22 22-2.4-15.2-6.8-19.6-22-22 15.2-2.4 19.6-6.8 22-22z"/><path fill="#12211F" d="M70 58c1 6 2.8 7.8 8.8 8.8-6 1-7.8 2.8-8.8 8.8-1-6-2.8-7.8-8.8-8.8 6-1 7.8-2.8 8.8-8.8z"/></svg>
+        <div class="chip chip-1"><span class="dot"></span><span>Поддерживающая<small>120 ₽ за м²</small></span></div>
+        <div class="chip chip-2"><span>Генеральная<small>180 ₽ за м²</small></span></div>
+        <div class="chip chip-3"><span>Окна<small>от 350 ₽ за створку</small></span></div>
+        <div class="chip chip-4"><span class="dot"></span><span>Свободное время<small>на 14 дней вперёд</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="Коротко о сервисе">
+    <div class="container strip-in">
+      <div class="strip-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-2.9 7.6-7 10-4.1-2.4-7-5.6-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span>Цена без сюрпризов<small>тариф по площади и услугам</small></span>
+      </div>
+      <div class="strip-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+        <span>Удобные даты<small>выбор времени на 2 недели</small></span>
+      </div>
+      <div class="strip-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        <span>Работаем ежедневно<small>уборки с 08:00 до 22:00</small></span>
+      </div>
+      <div class="strip-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12a8 8 0 10-3.2 6.4"/><path d="M20 5v5h-5"/></svg>
+        <span>Менеджер на связи<small>подтвердит время и стоимость</small></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Услуги и цены</span>
+        <h2>Что убираем</h2>
+        <p>Тарифы за площадь и за штуку. Точную сумму по вашему объёму покажет калькулятор.</p>
+      </div>
+      <div class="services" id="serviceCards">
+        <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+      </div>
+      <p class="micro" id="minNote" style="margin-top:18px">Минимальный заказ — 3 000 ₽ до скидок. Выезд за КАД — по договорённости.</p>
+    </div>
+  </section>
+
+  <section class="section calc" id="calc">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Калькулятор</span>
+        <h2>Соберите уборку за минуту</h2>
+        <p>Выберите услуги и площадь, дату и время. Цена обновится сразу, а заявку подтвердит менеджер.</p>
+      </div>
+      <div class="calc-grid">
+        <div class="stack">
+          <div class="card">
+            <div class="step-head"><span class="step-num">1</span><div><h3>Что убираем?</h3><p>Квартира, офис или коттедж — считаем по одному тарифу</p></div></div>
+            <div class="seg" id="objectSeg" role="radiogroup" aria-label="Что убираем"></div>
+            <div class="options" id="mainOptions" style="margin-top:14px">
+              <div class="skel" style="height:78px"></div><div class="skel" style="height:78px"></div><div class="skel" style="height:78px"></div>
+            </div>
+            <div class="row-between" style="margin-top:16px">
+              <div class="field">
+                <label for="area">Площадь, м²</label>
+                <div class="qty">
+                  <button type="button" id="areaMinus" aria-label="Уменьшить площадь">−</button>
+                  <input id="area" type="number" inputmode="numeric" min="10" max="1000" value="50" aria-describedby="areaHint">
+                  <button type="button" id="areaPlus" aria-label="Увеличить площадь">+</button>
+                </div>
+              </div>
+              <p class="field-hint" id="areaHint" style="max-width:34ch">От 10 до 1000 м². Для офиса и коттеджа точную сумму назовёт менеджер.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="step-head"><span class="step-num">2</span><div><h3>Дополнительно</h3><p>Можно добавить к уборке или убрать</p></div></div>
+            <div class="stack" style="gap:10px">
+              <div class="extra">
+                <label class="switch-row" for="windowsOn">
+                  <input type="checkbox" id="windowsOn">
+                  <span class="switch" aria-hidden="true"></span>
+                  <span class="switch-label">Мытьё окон<small id="windowsPrice">от 350 ₽ за створку</small></span>
+                </label>
+                <div class="extra-body" id="windowsBody" hidden>
+                  <div class="seg seg-2" id="windowsModes" role="radiogroup" aria-label="Мытьё окон"></div>
+                  <div class="row-between">
+                    <span class="micro">Створок</span>
+                    <div class="qty">
+                      <button type="button" id="winMinus" aria-label="Меньше створок">−</button>
+                      <input id="winQty" type="number" inputmode="numeric" min="1" max="50" value="2">
+                      <button type="button" id="winPlus" aria-label="Больше створок">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="extra">
+                <label class="switch-row" for="sofaOn">
+                  <input type="checkbox" id="sofaOn">
+                  <span class="switch" aria-hidden="true"></span>
+                  <span class="switch-label">Химчистка дивана<small id="sofaPrice">от 2 500 ₽</small></span>
+                </label>
+                <div class="extra-body" id="sofaBody" hidden>
+                  <div class="row-between">
+                    <span class="micro">Диванов, шт.</span>
+                    <div class="qty">
+                      <button type="button" id="sofaMinus" aria-label="Меньше диванов">−</button>
+                      <input id="sofaQty" type="number" inputmode="numeric" min="1" max="5" value="1">
+                      <button type="button" id="sofaPlus" aria-label="Больше диванов">+</button>
+                    </div>
+                  </div>
+                  <p class="micro">Заказывается вместе с уборкой.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="step-head"><span class="step-num">3</span><div><h3>Когда приехать?</h3><p>Свободные даты и время обновляются по расписанию бригад</p></div></div>
+            <div class="dates" id="dates" role="radiogroup" aria-label="Дата уборки"></div>
+            <div class="row-between" style="margin:16px 0 8px">
+              <span class="field-label">Время начала</span>
+              <span class="micro" id="durationNote">сначала выберите дату</span>
+            </div>
+            <div class="slots" id="slots" role="group" aria-label="Время начала уборки"></div>
+            <div class="banner warn" id="bigJobNote" hidden style="margin-top:12px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+              <span>Большой объём: бригада занимает день целиком, точные сроки согласуем с вами.</span>
+            </div>
+          </div>
+
+          <div class="card" id="contactsCard">
+            <div class="step-head"><span class="step-num">4</span><div><h3>Куда и как связаться?</h3><p>Данные нужны только для этого заказа</p></div></div>
+            <form id="orderForm" novalidate autocomplete="on">
+              <div class="stack" style="gap:14px">
+                <div class="field">
+                  <label for="name">Имя *</label>
+                  <input class="input" id="name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="Как к вам обращаться" required>
+                  <p class="err" id="nameError" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="phone">Телефон *</label>
+                  <input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+                  <p class="err" id="phoneError" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="address">Адрес *</label>
+                  <textarea class="input" id="address" name="address" rows="2" autocomplete="street-address" maxlength="300" placeholder="Улица, дом, квартира" required></textarea>
+                  <p class="err" id="addressError" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="comment">Комментарий</label>
+                  <textarea class="input" id="comment" name="comment" rows="2" maxlength="1000" placeholder="Подъезд, код домофона, этаж, животные"></textarea>
+                </div>
+                <label class="check">
+                  <input type="checkbox" id="consent" name="consent">
+                  <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                  <span>Согласен(на) на обработку персональных данных по <a href="/privacy.html" target="_blank" rel="noopener">политике конфиденциальности</a></span>
+                </label>
+                <p class="err" id="consentError" role="alert"></p>
+                <div style="position:absolute;left:-9999px" aria-hidden="true">
+                  <label for="website">Сайт</label>
+                  <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <aside class="summary" aria-live="polite">
+          <h3>Ваш заказ</h3>
+          <p class="sum-empty" id="sumEmpty">Выберите вид уборки — цена появится сразу.</p>
+          <ul class="sum-lines" id="sumLines" hidden></ul>
+          <div class="sum-div" id="sumDiv" hidden></div>
+          <div class="sum-total"><span>Итого</span><b id="sumTotal">—</b></div>
+          <div class="sum-meta"><span id="sumDuration"></span><span id="sumDiscount"></span></div>
+          <p class="err" id="sumError" style="margin-top:10px" role="alert"></p>
+          <div class="banner" id="sumGift" hidden style="margin-top:12px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c.9 5.4 3.6 8.1 9 9-5.4.9-8.1 3.6-9 9-.9-5.4-3.6-8.1-9-9 5.4-.9 8.1-3.6 9-9z"/></svg>
+            <span id="sumGiftText">Есть подарок</span>
+          </div>
+          <div class="field" style="margin-top:16px">
+            <label class="field-label" for="promo">Промокод</label>
+            <div class="promo-row">
+              <input class="input" id="promo" type="text" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Если есть">
+              <button class="btn btn-ghost btn-sm" id="promoApply" type="button">Применить</button>
+            </div>
+            <p class="err" id="promoError" role="alert"></p>
+          </div>
+          <button class="btn btn-mint btn-lg" id="submitBtn" type="button" disabled>Оформить заявку</button>
+          <p class="sum-note">Стоимость «от» — точную сумму и время подтвердит менеджер. Оплата после согласования заказа.</p>
+        </aside>
+      </div>
+
+      <div class="card done" id="doneCard" hidden>
+        <div class="done-ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><circle cx="32" cy="32" r="26"/><path d="M20 33l8 8 16-17"/></svg></div>
+        <h3>Заявка принята!</h3>
+        <p class="done-no" id="doneNo"></p>
+        <p id="doneText">Менеджер свяжется с вами, чтобы подтвердить время и стоимость.</p>
+        <div class="row" style="justify-content:center">
+          <a class="btn btn-mint" id="doneTg" href="/app/" target="_blank" rel="noopener" hidden>Написать в Telegram</a>
+          <button class="btn btn-ghost" id="againBtn" type="button">Новая заявка</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how" id="how">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Как работаем</span>
+        <h2>Четыре шага до чистоты</h2>
+        <p>Без скрытых доплат: сначала расчёт и согласование, потом уборка.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-k">1</div><h3>Считаете стоимость</h3><p>Выберите услуги и площадь — цена появится сразу, без звонка.</p></div>
+        <div class="step"><div class="step-k">2</div><h3>Подтверждаем детали</h3><p>Менеджер уточняет объём, время и итоговую сумму.</p></div>
+        <div class="step"><div class="step-k">3</div><h3>Приезжает бригада</h3><p>Два человека со своим оборудованием и средствами.</p></div>
+        <div class="step"><div class="step-k">4</div><h3>Принимаете работу</h3><p>Проверяете результат на месте, оплата — после согласования.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head center" style="text-align:center">
+        <span class="eyebrow">Вопросы</span>
+        <h2>Коротко о важном</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Как рассчитывается стоимость?</summary><div class="faq-body">Вид уборки умножается на площадь, окна считаются за створку, химчистка — за диван. Цена в калькуляторе предварительная: итог зависит от объёма и подтверждается менеджером.</div></details>
+        <details><summary>Какой минимальный заказ?</summary><div class="faq-body" id="faqMin">Минимальная сумма — 3 000 ₽ до скидок. Если площадь небольшая, можно добавить окна или химчистку.</div></details>
+        <details><summary>Можно ли заказать уборку на сегодня?</summary><div class="faq-body">Да, если до начала осталось не меньше 3 часов и есть свободная бригада. Доступное время показывается в календаре — занятые часы перечёркнуты.</div></details>
+        <details><summary>Что входит в уборку?</summary><div class="faq-body">Поддерживающая — регулярный порядок: пыль, полы, санузел и кухня. Генеральная — глубже, включая труднодоступные места. Уборка после ремонта — строительная пыль и следы работ. Точный состав согласуем перед приездом.</div></details>
+        <details><summary>Работаете с офисами и коттеджами?</summary><div class="faq-body">Да, тарифы те же, что для квартир. Для больших площадей точную сумму назовёт менеджер после уточнения деталей.</div></details>
+        <details><summary>А если адрес за КАД?</summary><div class="faq-body">Выезд за КАД — по договорённости. Оставьте заявку, и менеджер скажет, возможен ли выезд и на каких условиях.</div></details>
+        <details><summary>Что с оплатой и отменой?</summary><div class="faq-body">Стоимость и способ оплаты подтверждает менеджер при согласовании. Если планы изменились — сообщите ему, и время освободится для других.</div></details>
+        <details><summary>Нужно ли что-то готовить к приезду?</summary><div class="faq-body">Достаточно обеспечить доступ к воде и электричеству и убрать личные ценные вещи. Остальное — забота бригады.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contacts" id="contacts">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Контакты</span>
+        <h2>Где мы работаем</h2>
+        <p id="contactsLead">Санкт-Петербург и ближайшие пригороды. За КАД — по договорённости.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3 style="font-size:20px;font-weight:800;letter-spacing:-.01em">Star Clean</h3>
+          <p class="muted" style="font-size:14.5px;margin-top:6px">Уборка квартир, офисов и коттеджей. Заявки принимаем круглосуточно, уборки — с 08:00 до 22:00.</p>
+          <ul class="contact-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.2 7-11a7 7 0 10-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              <div><b id="contactCity">Санкт-Петербург</b><span>и ближайшие пригороды; за КАД — по договорённости</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+              <div><b>Ежедневно, 08:00–22:00</b><span>заявки на сайте — в любое время</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z" stroke-linejoin="round"/><path d="M9 13l8-6"/></svg>
+              <div><b id="contactManager">Telegram-менеджер</b><span>быстрый ответ в рабочее время</span></div>
+            </li>
+          </ul>
+          <div class="row" style="margin-top:22px">
+            <a class="btn btn-mint" id="managerBtn" href="/app/" target="_blank" rel="noopener">Написать в Telegram</a>
+            <a class="btn btn-ghost" href="#calc">Рассчитать заказ</a>
+          </div>
+        </div>
+        <div class="map-card" aria-label="Схема зоны выезда">
+          <div class="map-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-5.2 7-11a7 7 0 10-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></div>
+          <div class="map-label">Санкт-Петербург<small>выезд по городу и пригородам</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-in">
+    <span>© 2026 Star Clean. Уборка в Санкт-Петербурге.</span>
+    <div class="footer-links">
+      <a href="/privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a>
+      <a href="/app/" target="_blank" rel="noopener">Мини-приложение</a>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="assertive"></div>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var money = function (n) { return new Intl.NumberFormat("ru-RU").format(Math.round(n)) + " ₽"; };
+  var esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  var plural = function (n, one, few, many) {
+    n = Math.abs(n) % 100;
+    if (n > 10 && n < 20) return many;
+    n %= 10;
+    if (n === 1) return one;
+    if (n > 1 && n < 5) return few;
+    return many;
+  };
+
+  var FALLBACK_SERVICES = [
+    { id: 16, code: "support", title: "Поддерживающая уборка", price: 120, price_label: "120 ₽/м²", is_main: true, category: "cleaning", unit: "m2", min_qty: 10, max_qty: 1000, duration_min: 2.4, icon: "flat" },
+    { id: 17, code: "general_m2", title: "Генеральная уборка", price: 180, price_label: "180 ₽/м²", is_main: true, category: "cleaning", unit: "m2", min_qty: 10, max_qty: 1000, duration_min: 4, icon: "mop" },
+    { id: 18, code: "renovation", title: "Уборка после ремонта", price: 350, price_label: "350 ₽/м²", is_main: true, category: "cleaning", unit: "m2", min_qty: 10, max_qty: 1000, duration_min: 6, icon: "roller" },
+    { id: 19, code: "windows_out", title: "Мытьё окон снаружи", price: 350, price_label: "от 350 ₽/створка", is_main: false, category: "windows", unit: "pcs", min_qty: 1, max_qty: 50, duration_min: 15, icon: "window" },
+    { id: 20, code: "windows_both", title: "Мытьё окон с двух сторон", price: 650, price_label: "от 650 ₽/створка", is_main: false, category: "windows", unit: "pcs", min_qty: 1, max_qty: 50, duration_min: 15, icon: "window" },
+    { id: 21, code: "sofa", title: "Химчистка дивана", price: 2500, price_label: "от 2 500 ₽", is_main: false, category: "extra", unit: "pcs", min_qty: 1, max_qty: 5, duration_min: 90, icon: "sofa" }
+  ];
+  var FALLBACK_CONFIG = {
+    city: "Санкт-Петербург", manager: "", manager_link: "", bot_username: "",
+    object_types: { flat: "Квартира", office: "Офис", cottage: "Коттедж" },
+    days_ahead: 14, min_order: 3000, today: new Date().toISOString().slice(0, 10)
+  };
+
+  var DESCR = {
+    support: "Регулярный порядок: пыль, полы, санузел и кухня.",
+    general_m2: "Глубже обычной: труднодоступные места, плинтусы, техника.",
+    renovation: "Строительная пыль и следы ремонтных работ.",
+    sofa: "Глубокая чистка обивки — вместе с уборкой."
+  };
+  var ICONS = {
+    flat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-5v-6H10v6H5a1 1 0 01-1-1v-9.5z"/></svg>',
+    mop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4h8l1 11H7L8 4z"/><path d="M7 15h10v3H7zM8 21h8"/></svg>',
+    roller: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="12" height="6" rx="1.5"/><path d="M15 8h4a2 2 0 012 2v3h-6"/><path d="M13 17h4v4h-4z"/></svg>',
+    window: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16"/></svg>',
+    sofa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11V8a2 2 0 012-2h10a2 2 0 012 2v3"/><path d="M3 12.5A2 2 0 015 11h14a2 2 0 012 1.5V18H3v-5.5z"/><path d="M6 18v2M18 18v2"/></svg>',
+    sparkle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c.9 5.4 3.6 8.1 9 9-5.4.9-8.1 3.6-9 9-.9-5.4-3.6-8.1-9-9 5.4-.9 8.1-3.6 9-9z"/></svg>'
+  };
+
+  var state = {
+    config: FALLBACK_CONFIG, services: FALLBACK_SERVICES,
+    object: "flat", mainId: 16, area: 50,
+    windowsOn: false, windowsId: null, windowsQty: 2,
+    sofaOn: false, sofaId: 21, sofaQty: 1,
+    date: "", time: "", promo: "",
+    quote: null, quoteSeq: 0, slotsSeq: 0, key: "", busy: false
+  };
+
+  function api(path, options) {
+    return fetch(path, options).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok) {
+          var err = new Error(data.error || "Не удалось выполнить запрос");
+          err.status = res.status;
+          err.fields = data.fields || {};
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  function toast(message) {
+    var t = $("#toast");
+    t.textContent = message;
+    t.classList.add("is-on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("is-on"); }, 3800);
+  }
+
+  /* ---------------- header ---------------- */
+  function onScroll() {
+    $("#header").classList.toggle("is-stuck", window.scrollY > 8);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---------------- объект ---------------- */
+  function renderObjects() {
+    var types = state.config.object_types || FALLBACK_CONFIG.object_types;
+    var names = { flat: "Квартира", office: "Офис", cottage: "Коттедж" };
+    var html = "";
+    Object.keys(types).forEach(function (key) {
+      html += '<label><input type="radio" name="object" value="' + key + '"' +
+        (key === state.object ? " checked" : "") + ">" + esc(types[key] || names[key]) + "</label>";
+    });
+    $("#objectSeg").innerHTML = html;
+  }
+
+  /* ---------------- услуги ---------------- */
+  function renderServices() {
+    var services = state.services;
+    var mains = services.filter(function (s) { return s.is_main; });
+    var windows = services.filter(function (s) { return s.category === "windows"; });
+    var sofa = services.filter(function (s) { return s.code === "sofa"; })[0] ||
+      services.filter(function (s) { return s.category === "extra" && !s.is_main; })[0];
+
+    if (!mains.some(function (s) { return s.id === state.mainId; })) state.mainId = mains[0] ? mains[0].id : null;
+    if (sofa) state.sofaId = sofa.id;
+
+    /* карточки на странице */
+    var cards = services.map(function (s) {
+      var desc = DESCR[s.code] || (s.category === "windows" ? "Стёкла и рамы без демонтажа, аккуратно." : "");
+      var tag = s.is_main ? "Вид уборки" : s.category === "windows" ? "Окна" : "Химчистка";
+      return '<article class="service">' +
+        '<div class="service-top"><span class="service-ico">' + (ICONS[s.icon] || ICONS.sparkle) + "</span>" +
+        '<span class="service-tag">' + tag + "</span></div>" +
+        "<h3>" + esc(s.title) + "</h3>" +
+        "<p>" + esc(desc) + "</p>" +
+        '<div class="service-price">' + esc(s.price_label || money(s.price)) +
+        (s.unit === "m2" ? "<small>за квадратный метр</small>" : s.category === "windows" ? "<small>за створку</small>" : "<small>за единицу</small>") +
+        "</div></article>";
+    }).join("");
+    $("#serviceCards").innerHTML = cards || '<p class="muted">Прайс временно недоступен.</p>';
+
+    /* основной вид уборки */
+    $("#mainOptions").innerHTML = mains.map(function (s) {
+      return '<label class="option"><input type="radio" name="main" value="' + s.id + '"' +
+        (s.id === state.mainId ? " checked" : "") + '><span class="radio" aria-hidden="true"></span>' +
+        '<span class="option-main"><b>' + esc(s.title) + "</b><small>" +
+        esc(DESCR[s.code] || "Уборка по площади") + "</small></span>" +
+        '<span class="option-price">' + esc(s.price_label || money(s.price)) + "</span></label>";
+    }).join("");
+    $("#mainOptions").onchange = function (e) {
+      if (e.target.name !== "main") return;
+      state.mainId = Number(e.target.value);
+      scheduleQuote();
+    };
+
+    /* окна */
+    $("#windowsModes").innerHTML = windows.map(function (s, i) {
+      return '<label><input type="radio" name="winmode" value="' + s.id + '"' +
+        (i === 0 ? " checked" : "") + ">" + esc(s.title.replace(/^Мытьё окон\s*/i, "") || s.title) + "</label>";
+    }).join("");
+    if (windows[0]) {
+      state.windowsId = windows[0].id;
+      $("#windowsPrice").textContent = windows[0].price_label || money(windows[0].price);
+    }
+    $("#windowsModes").onchange = function (e) {
+      if (e.target.name !== "winmode") return;
+      state.windowsId = Number(e.target.value);
+      scheduleQuote();
+    };
+
+    /* диван */
+    if (sofa) {
+      $("#sofaPrice").textContent = sofa.price_label || money(sofa.price);
+    } else {
+      $("#sofaOn").disabled = true;
+      $("#sofaPrice").textContent = "Временно недоступно";
+    }
+  }
+
+  /* ---------------- количество ---------------- */
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v || lo)); }
+
+  function bindQty(inputId, minusId, plusId, getter, setter, lo, hi) {
+    var input = $("#" + inputId);
+    var apply = function (v) {
+      v = clamp(parseInt(v, 10), lo, hi);
+      input.value = v;
+      setter(v);
+      scheduleQuote();
+    };
+    input.addEventListener("change", function () { apply(input.value); });
+    input.addEventListener("input", function () {
+      if (input.value === "") return;
+      var v = parseInt(input.value, 10);
+      if (!isNaN(v) && v >= lo && v <= hi) { setter(v); scheduleQuote(); }
+    });
+    input.addEventListener("blur", function () { apply(input.value); });
+    $("#" + minusId).addEventListener("click", function () { apply(getter() - 1); });
+    $("#" + plusId).addEventListener("click", function () { apply(getter() + 1); });
+  }
+
+  /* ---------------- даты ---------------- */
+  function parseDay(iso) {
+    var p = iso.split("-");
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  var WEEK = ["вс", "пн", "вт", "ср", "чт", "пт", "сб"];
+  var MONTHS = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+
+  function renderDates() {
+    var config = state.config;
+    var start = parseDay(config.today || FALLBACK_CONFIG.today);
+    var count = Math.min(Number(config.days_ahead) || 14, 30);
+    var html = "";
+    for (var i = 0; i < count; i++) {
+      var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      html += '<label class="date" title="' + iso + '"><input type="radio" name="day" value="' + iso + '"' +
+        (iso === state.date ? " checked" : "") + "><b>" + d.getDate() + "</b><small>" +
+        WEEK[d.getDay()] + ", " + MONTHS[d.getMonth()] + "</small></label>";
+    }
+    $("#dates").innerHTML = html;
+  }
+
+  $("#dates").addEventListener("change", function (e) {
+    if (e.target.name !== "day") return;
+    state.date = e.target.value;
+    state.time = "";
+    renderSlots([]);
+    loadSlots();
+  });
+
+  /* ---------------- слоты ---------------- */
+  function renderSlots(slots, message) {
+    var box = $("#slots");
+    if (message) { box.innerHTML = '<p class="micro" style="grid-column:1/-1">' + esc(message) + "</p>"; return; }
+    if (!slots.length) { box.innerHTML = '<p class="micro" style="grid-column:1/-1">Сначала выберите дату.</p>'; return; }
+    box.innerHTML = slots.map(function (s) {
+      var pressed = s.time === state.time;
+      return '<button type="button" class="slot" data-time="' + s.time + '" aria-pressed="' + pressed + '"' +
+        (s.free ? "" : " disabled") + ">" + s.time + "</button>";
+    }).join("");
+    if (!slots.some(function (s) { return s.free; })) {
+      box.innerHTML += '<p class="micro" style="grid-column:1/-1">На этот день свободного времени нет — выберите другую дату.</p>';
+    }
+  }
+
+  $("#slots").addEventListener("click", function (e) {
+    var btn = e.target.closest(".slot");
+    if (!btn || btn.disabled) return;
+    state.time = btn.getAttribute("data-time");
+    Array.prototype.forEach.call(document.querySelectorAll(".slot"), function (b) {
+      b.setAttribute("aria-pressed", String(b === btn));
+    });
+    scheduleQuote();
+  });
+
+  function loadSlots() {
+    if (!state.date) return;
+    if (!state.quote) { renderSlots([], "Считаем стоимость…"); return; }
+    var seq = ++state.slotsSeq;
+    var hours = (state.quote && state.quote.occ_hours) || 1;
+    $("#durationNote").textContent = "Свободное время на " + state.date.split("-").reverse().slice(0, 2).join(".");
+    api("/api/slots?date=" + encodeURIComponent(state.date) + "&hours=" + hours)
+      .then(function (data) {
+        if (seq !== state.slotsSeq) return;
+        $("#bigJobNote").hidden = !data.big_job;
+        renderSlots(data.slots || []);
+      })
+      .catch(function () {
+        if (seq !== state.slotsSeq) return;
+        renderSlots([], "Не удалось загрузить время. Обновите страницу.");
+      });
+  }
+
+  /* ---------------- расчёт ---------------- */
+  function buildItems() {
+    var items = [];
+    if (state.mainId) items.push({ service_id: state.mainId, qty: clamp(state.area, 10, 1000) });
+    if (state.windowsOn && state.windowsId) items.push({ service_id: state.windowsId, qty: clamp(state.windowsQty, 1, 50) });
+    if (state.sofaOn && state.sofaId) items.push({ service_id: state.sofaId, qty: clamp(state.sofaQty, 1, 5) });
+    return items;
+  }
+
+  var quoteTimer = null;
+  function scheduleQuote() {
+    clearTimeout(quoteTimer);
+    quoteTimer = setTimeout(fetchQuote, 220);
+  }
+
+  function fetchQuote() {
+    var items = buildItems();
+    if (!items.length) { showEmptyQuote(); return; }
+    $("#sumError").textContent = "";
+    var seq = ++state.quoteSeq;
+    var payload = {
+      items: items,
+      date: state.date || null,
+      object_type: state.object,
+      promo_code: state.promo
+    };
+    api("/api/site/quote", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (data) {
+      if (seq !== state.quoteSeq) return;
+      state.quote = data;
+      renderQuote(data);
+      loadSlots();
+    }).catch(function (err) {
+      if (seq !== state.quoteSeq) return;
+      state.quote = null;
+      $("#sumError").classList.remove("hint");
+      $("#sumError").textContent = err.message || "Не удалось рассчитать стоимость";
+      $("#promoError").textContent = err.fields && err.fields.promo_code ? err.fields.promo_code : "";
+      $("#submitBtn").disabled = true;
+      $("#sumEmpty").hidden = true;
+      $("#sumLines").hidden = true;
+      $("#sumDiv").hidden = true;
+      $("#sumTotal").textContent = "—";
+      $("#sumDuration").textContent = "";
+      $("#sumDiscount").textContent = "";
+      $("#sumGift").hidden = true;
+    });
+  }
+
+  function showEmptyQuote() {
+    state.quote = null;
+    $("#sumEmpty").hidden = false;
+    $("#sumEmpty").textContent = "Выберите вид уборки — цена появится сразу.";
+    $("#sumLines").hidden = true;
+    $("#sumDiv").hidden = true;
+    $("#sumTotal").textContent = "—";
+    $("#sumDuration").textContent = "";
+    $("#sumDiscount").textContent = "";
+    $("#sumError").textContent = "";
+    $("#sumGift").hidden = true;
+    $("#submitBtn").disabled = true;
+    renderSlots([]);
+  }
+
+  function renderQuote(q) {
+    $("#sumEmpty").hidden = true;
+    $("#sumError").textContent = "";
+
+    var lines = q.items.map(function (it) {
+      var unit = it.unit === "m2" ? " м²" : " шт.";
+      var qty = it.qty > 1 || it.unit === "m2" ? " · " + it.qty + unit : "";
+      return '<li' + (it.gift ? ' class="gift"' : "") + "><span>" + esc(it.title) + qty +
+        "</span><b>" + (it.gift ? "подарок" : money(it.subtotal)) + "</b></li>";
+    });
+    var best = (q.promo || []).filter(function (p) { return p.amount > 0; })[0];
+    if (best) {
+      lines.push('<li class="discount"><span>' + esc(best.title) + "</span><b>−" + money(best.amount) + "</b></li>");
+    }
+    $("#sumLines").innerHTML = lines.join("");
+    $("#sumLines").hidden = false;
+    $("#sumDiv").hidden = false;
+
+    $("#sumTotal").textContent = (q.has_from ? "от " : "") + money(q.total);
+    $("#sumDuration").textContent = "Длительность ≈ " + q.hours + " " + plural(q.hours, "час", "часа", "часов");
+    $("#sumDiscount").textContent = q.discount > 0 ? "Скидка −" + money(q.discount) : "";
+
+    var gift = (q.promo || []).filter(function (p) { return p.kind === "gift"; })[0];
+    $("#sumGift").hidden = !gift;
+    if (gift) $("#sumGiftText").textContent = gift.title;
+
+    if (q.code_error) {
+      $("#promoError").textContent = q.code_error;
+    } else if (q.code_note) {
+      $("#promoError").textContent = q.code_note;
+    } else {
+      $("#promoError").textContent = "";
+    }
+
+    var ready = Boolean(state.date && state.time);
+    $("#submitBtn").disabled = !ready || state.busy;
+    var hint = $("#sumError");
+    if (!ready && q.items.length) {
+      hint.textContent = state.date ? "Выберите время начала" : "Выберите дату и время";
+      hint.classList.add("hint");
+    } else {
+      hint.textContent = "";
+      hint.classList.remove("hint");
+    }
+  }
+
+  /* ---------------- промокод ---------------- */
+  $("#promoApply").addEventListener("click", function () {
+    state.promo = $("#promo").value.trim().toUpperCase();
+    $("#promo").value = state.promo;
+    fetchQuote();
+  });
+  $("#promo").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); $("#promoApply").click(); }
+  });
+
+  /* ---------------- телефон ---------------- */
+  var phoneInput = $("#phone");
+  phoneInput.addEventListener("input", function () {
+    var d = phoneInput.value.replace(/\D/g, "");
+    if (d.startsWith("8")) d = "7" + d.slice(1);
+    if (!d.startsWith("7")) d = "7" + d;
+    d = d.slice(0, 11);
+    var out = "+7";
+    if (d.length > 1) out += " (" + d.slice(1, 4);
+    if (d.length >= 4) out += ") " + d.slice(4, 7);
+    if (d.length >= 7) out += "-" + d.slice(7, 9);
+    if (d.length >= 9) out += "-" + d.slice(9, 11);
+    phoneInput.value = d.length > 1 ? out : "+7";
+  });
+
+  /* ---------------- отправка ---------------- */
+  function setFieldError(id, message, inputId) {
+    var err = $("#" + id);
+    if (err) err.textContent = message || "";
+    var input = inputId ? $("#" + inputId) : null;
+    if (input) input.classList.toggle("is-bad", Boolean(message));
+  }
+
+  function validate() {
+    var ok = true, first = null;
+    setFieldError("nameError", "", "name");
+    setFieldError("phoneError", "", "phone");
+    setFieldError("addressError", "", "address");
+    setFieldError("consentError", "");
+
+    var name = $("#name").value.trim();
+    if (name.length < 2) { setFieldError("nameError", "Укажите имя (от 2 символов)", "name"); ok = false; first = first || $("#name"); }
+    var digits = phoneInput.value.replace(/\D/g, "");
+    if (digits.length !== 11 || digits[0] !== "7") {
+      setFieldError("phoneError", "Телефон в формате +7 (999) 123-45-67", "phone"); ok = false; first = first || phoneInput;
+    }
+    var address = $("#address").value.trim();
+    if (address.length < 5) { setFieldError("addressError", "Укажите улицу, дом и квартиру", "address"); ok = false; first = first || $("#address"); }
+    if (!$("#consent").checked) {
+      setFieldError("consentError", "Нужно согласие на обработку персональных данных"); ok = false; first = first || $("#consent");
+    }
+    if (!state.date || !state.time) {
+      toast("Выберите дату и время уборки");
+      document.getElementById("calc").scrollIntoView({ behavior: "smooth", block: "start" });
+      ok = false;
+    }
+    if (first) first.focus();
+    return ok;
+  }
+
+  function newKey() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID().replace(/-/g, "");
+    return "site" + Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+  }
+
+  $("#submitBtn").addEventListener("click", function () {
+    if (state.busy || !state.quote) return;
+    if (!validate()) return;
+    if (!state.key) state.key = newKey();
+
+    state.busy = true;
+    var btn = $("#submitBtn");
+    btn.disabled = true;
+    btn.textContent = "Отправляем…";
+
+    var payload = {
+      idempotency_key: state.key,
+      items: buildItems(),
+      date: state.date,
+      time: state.time,
+      object_type: state.object,
+      promo_code: state.promo,
+      name: $("#name").value.trim(),
+      phone: phoneInput.value,
+      address: $("#address").value.trim(),
+      comment: $("#comment").value.trim(),
+      consent: true,
+      website: $("#website").value
+    };
+
+    api("/api/site/order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (data) {
+      showDone(data);
+    }).catch(function (err) {
+      state.busy = false;
+      btn.disabled = false;
+      btn.textContent = "Оформить заявку";
+      if (err.fields) {
+        if (err.fields.name) setFieldError("nameError", err.fields.name, "name");
+        if (err.fields.phone) setFieldError("phoneError", err.fields.phone, "phone");
+        if (err.fields.address) setFieldError("addressError", err.fields.address, "address");
+        if (err.fields.consent) setFieldError("consentError", err.fields.consent);
+        if (err.fields.time) {
+          state.time = "";
+          toast(err.fields.time);
+          loadSlots();
+        }
+        if (err.fields.promo_code) $("#promoError").textContent = err.fields.promo_code;
+      }
+      toast(err.message || "Не удалось отправить заявку");
+      if (err.status === 409) loadSlots();
+    });
+  });
+
+  function showDone(data) {
+    state.busy = false;
+    $(".calc-grid").hidden = true;
+    var done = $("#doneCard");
+    done.hidden = false;
+    $("#doneNo").textContent = data.order_id ? "Заявка №" + data.order_id : "";
+    var when = state.date ? state.date.split("-").reverse().join(".") + ", " + state.time : "";
+    var price = data.total_label ? " Предварительная стоимость — " + data.total_label + "." : "";
+    $("#doneText").textContent = when
+      ? "Мы получили заявку на " + when + "." + price + " Менеджер свяжется с вами, чтобы подтвердить детали."
+      : "Менеджер свяжется с вами, чтобы подтвердить время и стоимость.";
+    var link = telegramLink();
+    var tg = $("#doneTg");
+    if (link) { tg.href = link; tg.hidden = false; }
+    done.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  $("#againBtn").addEventListener("click", function () {
+    state.key = "";
+    state.time = "";
+    state.date = "";
+    state.promo = "";
+    $("#promo").value = "";
+    $("#doneCard").hidden = true;
+    $(".calc-grid").hidden = false;
+    document.querySelectorAll("#dates input").forEach(function (i) { i.checked = false; });
+    renderSlots([]);
+    $("#submitBtn").disabled = true;
+    $("#submitBtn").textContent = "Оформить заявку";
+    document.getElementById("calc").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  function telegramLink() {
+    if (state.config.bot_username) return "https://t.me/" + state.config.bot_username;
+    if (state.config.manager_link) return state.config.manager_link;
+    return "";
+  }
+
+  /* ---------------- инициализация ---------------- */
+  function applyConfig(config) {
+    state.config = Object.assign({}, FALLBACK_CONFIG, config || {});
+    if (state.config.city) {
+      $("#cityBadge").textContent = "Уборка · " + state.config.city;
+      $("#contactCity").textContent = state.config.city;
+      $("#contactsLead").textContent = state.config.city + " и ближайшие пригороды. За КАД — по договорённости.";
+      document.title = "Star Clean — уборка квартир и офисов, " + state.config.city;
+    }
+    var min = Number(state.config.min_order) || 0;
+    if (min > 0) {
+      $("#minNote").textContent = "Минимальный заказ — " + money(min) + " до скидок. Выезд за КАД — по договорённости.";
+      $("#faqMin").textContent = "Минимальная сумма — " + money(min) + " до скидок. Если площадь небольшая, можно добавить окна или химчистку.";
+    }
+    var link = telegramLink();
+    if (link) {
+      ["#tgTop", "#tgHero", "#managerBtn"].forEach(function (sel) {
+        var el = $(sel);
+        if (el) el.href = link;
+      });
+      var tgTop = $("#tgTop");
+      if (tgTop) tgTop.hidden = false;
+    }
+    if (state.config.manager) {
+      $("#contactManager").textContent = "@" + state.config.manager;
+    }
+  }
+
+  function boot() {
+    renderObjects();
+    renderServices();
+    renderDates();
+    bindQty("area", "areaMinus", "areaPlus", function () { return state.area; }, function (v) { state.area = v; }, 10, 1000);
+    bindQty("winQty", "winMinus", "winPlus", function () { return state.windowsQty; }, function (v) { state.windowsQty = v; }, 1, 50);
+    bindQty("sofaQty", "sofaMinus", "sofaPlus", function () { return state.sofaQty; }, function (v) { state.sofaQty = v; }, 1, 5);
+
+    $("#windowsOn").addEventListener("change", function (e) {
+      state.windowsOn = e.target.checked;
+      $("#windowsBody").hidden = !state.windowsOn;
+      scheduleQuote();
+    });
+    $("#sofaOn").addEventListener("change", function (e) {
+      state.sofaOn = e.target.checked;
+      $("#sofaBody").hidden = !state.sofaOn;
+      scheduleQuote();
+    });
+
+    $("#objectSeg").addEventListener("change", function (e) {
+      if (e.target.name === "object") { state.object = e.target.value; scheduleQuote(); }
+    });
+
+    var seq = ++state.quoteSeq;
+    Promise.all([
+      api("/api/config").catch(function () { return FALLBACK_CONFIG; }),
+      api("/api/services").catch(function () { return FALLBACK_SERVICES; })
+    ]).then(function (res) {
+      applyConfig(res[0]);
+      if (Array.isArray(res[1]) && res[1].length) state.services = res[1];
+      renderObjects();
+      renderServices();
+      renderDates();
+      state.mainId = state.mainId || (state.services.filter(function (s) { return s.is_main; })[0] || {}).id;
+      if (seq === state.quoteSeq) fetchQuote();
+    });
+    onScroll();
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

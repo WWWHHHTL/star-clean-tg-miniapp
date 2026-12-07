@@ -1,0 +1,37 @@
+services:
+  app:
+    build: .
+    container_name: starclean-app
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_PATH: /data/starclean.db
+      PORT: "8080"
+    volumes:
+      - starclean-data:/data
+    expose:
+      - "8080"
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  caddy:
+    image: caddy:2.8.4-alpine
+    container_name: starclean-caddy
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  starclean-data:
+  caddy-data:
+  caddy-config:
